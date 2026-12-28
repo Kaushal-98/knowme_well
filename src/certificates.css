@@ -1,0 +1,47 @@
+.show { --h: min(440px, 100vh - 90px); height: calc(var(--h) + (var(--n) - 1) * 60vh); }
+.show-panel { position: sticky; top: 70px; height: var(--h); display: grid; grid-template-columns: 24px 2fr 3fr; gap: 20px; align-items: center; padding: 20px; overflow: hidden; isolation: isolate; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.show-dots { height: 80%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; background: linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat; }
+.show-dots button { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); transition: transform .3s, background .3s; }
+.show-dots button.on { transform: scale(1.9); background: var(--title); }
+.show-info { min-width: 0; animation: show-in .5s ease; }
+.show-info h3 { font: 800 1.7rem/1.15 'Bricolage Grotesque', Geist, sans-serif; margin-bottom: 8px; }
+.show-info p { color: var(--muted); }
+.show-info .show-text { margin: 12px 0 20px; font-size: .9em; }
+@keyframes show-in { from { opacity: 0; translate: 0 18px; } }
+.show-btn { display: inline-flex; padding: 8px 18px; border-radius: 99px; background: var(--title); color: var(--bg); font: 600 13px Geist, sans-serif; }
+.show-side { min-width: 0; overflow: hidden; }
+.show-cards { position: relative; height: 270px; }
+.show-card { position: absolute; left: 0; top: 0; width: 66%; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(160deg, #6a1b2a, #1d2250 70%, #0b132b); transform-origin: left center; transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .5s; }
+.show-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.show-card span { position: absolute; inset: auto 0 0; display: grid; text-align: left; padding: 28px 14px 12px; font-size: 12px; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .85)); }
+.show-card b { font-size: 16px; }
+.show-arrows { display: flex; gap: 14px; margin-top: 16px; }
+.show-arrows button { width: 36px; height: 36px; justify-content: center; align-items: center; border: 1px solid var(--muted); border-radius: 50%; }
+.show-arrows button:disabled { opacity: .3; cursor: default; }
+.cert-view { margin: auto; width: min(680px, 92vw); padding: 16px; text-align: center; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; }
+.cert-view::backdrop { background: rgb(0 0 0 / .8); }
+.cert-view img { max-width: 100%; max-height: 65vh; }
+.cert-view p, .cert-view a { display: block; margin-bottom: 12px; }
+@media (max-width: 600px) {
+  .show { --h: min(520px, 100vh - 80px); }
+  .show-panel { grid-template-columns: 16px 1fr; grid-template-rows: auto auto; gap: 14px; padding: 14px; align-content: center; }
+  .show-dots { grid-row: 1 / 3; }
+  .show-cards { height: 180px; }
+}
+@media (prefers-reduced-motion: reduce) { .show-card, .show-info { transition: none; animation: none; } }
+
+/* Show the whole certificate, and fit many of them */
+.show { height: calc(var(--h) + (var(--n) - 1) * 35vh); }
+.show-panel { grid-template-columns: 14px 1.4fr 3.6fr; gap: 18px; }
+.show-info h3 { font-size: 1.35rem; }
+.show-info .show-count { margin: 10px 0 16px; font-size: 12px; }
+.show-dots { gap: 2px; }
+.show-dots button { width: 7px; height: 7px; min-height: 2px; }
+.show-cards { height: auto; aspect-ratio: 1.72; }
+.show-card { width: 82%; background: #fff; }
+.show-card img { object-fit: contain; }
+.show-card span { inset: 0; display: grid; place-items: center; background: none; color: #18181b; font-weight: 700; }
+@media (max-width: 600px) {
+  .show-panel { grid-template-columns: 10px 1fr; }
+  .show-cards { height: auto; }
+}
