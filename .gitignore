@@ -1,18 +1,6 @@
-@"
+
 node_modules/
 dist/
 .env
 .env.*
 !.env.example
-
-# Ignore all images
-*.png
-*.jpg
-*.jpeg
-*.webp
-*.gif
-*.svg
-*.ico
-*.mp4
-*.pdf
-"@ | Set-Content .gitignore
