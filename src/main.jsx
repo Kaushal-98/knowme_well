@@ -1,12 +1,14 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import Certificates from './Certificates'
 import { Github, Linkedin, Twitter, Mail, FileText, Sun, Moon, MapPin, Quote, Menu, ChevronDown } from 'lucide-react'
 import { me, projects, experience, education, skills, friends } from './data'
 import Cursor from './Cursor'
-import Ninja from './Ninja'
 import GitHub from './GitHub'
 import DotText from './DotText'
+import Web from './Web'
+import Ninja from './Ninja'
+import Certificates from './Certificates'
+import Skyline from './Skyline'
 import './style.css'
 
 const links = [
@@ -44,26 +46,30 @@ function App() {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('theme', theme) } catch { /* storage blocked */ }
   }, [theme])
-  const toggleTheme = () => {
-  const next = theme === 'dark' ? 'light' : 'dark'
-  const apply = () => {
-    document.documentElement.dataset.theme = next
-    setTheme(next)
-  }
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (!document.startViewTransition || still) return apply()
 
-  document.startViewTransition(apply).ready.then(() => {
-    const end = Math.hypot(innerWidth, innerHeight)
-    document.documentElement.animate(
-      { clipPath: ['circle(0px at 100% 0)', `circle(${end}px at 100% 0)`] },
-      { duration: 500, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' },
-    )
-  })
-}
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    const apply = () => {
+      document.documentElement.dataset.theme = next
+      setTheme(next)
+    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || still) return apply()
+
+    document.startViewTransition(apply).ready.then(() => {
+      // A circle that grows from the top-right corner until it covers the screen.
+      const end = Math.hypot(innerWidth, innerHeight)
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at 100% 0)`, `circle(${end}px at 100% 0)`] },
+        { duration: 500, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' },
+      )
+    })
+  }
+
   return (
     <div className="frame">
       <Cursor />
+      <Web />
       <nav>
         <a href="#top" className="brand">{me.name.split(' ')[0]} <Ninja /></a>
         <a href="#top" className="home">Home</a>
@@ -71,7 +77,7 @@ function App() {
         <a href="#experience">Experience</a>
         <details>
           <summary>More <ChevronDown size={14} /></summary>
-          <div><a href="#education">Education</a><a href="#skills">Skills</a></div>
+          <div><a href="#education">Education</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a></div>
         </details>
         <button aria-label="Switch theme" onClick={toggleTheme}>
           {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
@@ -79,12 +85,12 @@ function App() {
       </nav>
 
       {/\.(mp4|webm)$/i.test(me.banner) ? (
-  <div id="top" className="banner">
-    <video src={me.banner} autoPlay muted loop playsInline />
-  </div>
-) : (
-  <div id="top" className="banner" style={{ backgroundImage: `url(${me.banner || '/banner.svg'})` }} />
-)}
+        <div id="top" className="banner">
+          <video src={me.banner} autoPlay muted loop playsInline />
+        </div>
+      ) : (
+        <div id="top" className="banner" style={{ backgroundImage: `url(${me.banner || '/banner.svg'})` }} />
+      )}
 
       <header>
         <div className="avatar">
@@ -138,8 +144,9 @@ function App() {
           <p>{me.name.split(' ')[0]}</p>
         </section>
         <section><DotText text={me.github || me.name.split(' ')[0].toLowerCase()} /></section>
+        <Section id="certificates" title="Certificates"><Certificates /></Section>
       </main>
-      <Section id="certificates" title="Certificates"><Certificates /></Section>
+
       <footer>
         <div className="foot">
           <span className="muted">© {new Date().getFullYear()} Portfolio.</span>
@@ -154,6 +161,7 @@ function App() {
           </div>
         )}
       </footer>
+      <Skyline />
     </div>
   )
 }

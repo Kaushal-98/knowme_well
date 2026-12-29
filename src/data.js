@@ -4,6 +4,7 @@ export const me = {
   location: 'Gurugram, Delhi',
   bio: 'I am a Computer Science student who likes building useful things for the web.',
   photo: 'profilepfp.jpeg',  
+  hero: '/hero.png',
   nameChar: '/name-char.gif',        // e.g. '/me.jpg' (put the file in public/)
   banner: '/banner.gif',         // e.g. '/banner.jpg'
   github: 'Kaushal-98',         // your GitHub username only
