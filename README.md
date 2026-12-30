@@ -1,16 +1,44 @@
-# Kaushal Sharma: developer portfolio
+# Kaushal Sharma | Portfolio
 
-## Run
-    npm ci
-    npm run dev
-Needs Node 20.19+ or 22.12+.
+My personal developer portfolio, built to showcase my projects, technical skills, certifications, and experience.
 
-## Make it yours
-- Edit `src/data.js`: bio, links, projects, experience, education, skills. Replace every placeholder before publishing.
-- Put your photo, banner and resume in `public/` and set their paths in `data.js`.
-- Set `github` to your username to show the contribution graph (uses github-contributions-api.jogruber.de).
-- Cursor buddy: edit the pixel art in `src/Cursor.jsx`, or set `buddy` in `data.js` to your own image. It is hidden on touch screens.
-- Banner: replace `public/banner.svg`, or set `banner` in `data.js`.
+**Live Website:** [kaushalllspace.vercel.app](https://kaushalllspace.vercel.app/)
+## Preview
 
-## Deploy
-`npm run build`, then upload `dist/`, or import the repo into Vercel or Netlify.
+![Portfolio Homepage](screenshots/homepage.png)
+
+![Certification Section](screenshots/certificate-section.png)
+
+![Footer Section](screenshots/pixel-footer.png)
+
+## Tech Stack
+
+- React.js
+- JavaScript
+- HTML & CSS
+- Vite
+
+## Run Locally
+
+```bash
+npm ci
+npm run dev
+```
+
+Requires Node.js 20.19+ or 22.12+.
+
+## Customization
+
+- `src/data.js` – Update personal details, projects, skills, and experience.
+- `src/Cursor.jsx` – Customize the cursor.
+- `public/` – Add or replace images, banner, and resume.
+
+## Build
+
+```bash
+npm run build
+```
+
+---
+
+**Built by Kaushal Sharma**
