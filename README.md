@@ -5,11 +5,11 @@ My personal developer portfolio, built to showcase my projects, technical skills
 **Live Website:** [kaushalllspace.vercel.app](https://kaushalllspace.vercel.app/)
 ## Preview
 
-![Portfolio Homepage](screenshots/homepage.png)
+![Portfolio Homepage](src/screenshots/homepage.png)
 
-![Certification Section](screenshots/certificate-section.png)
+![Certification Section](src/screenshots/certificate-section.png)
 
-![Footer Section](screenshots/pixel-footer.png)
+![Footer Section](src/screenshots/pixel-footer.png)
 
 ## Tech Stack
 
